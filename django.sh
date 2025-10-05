@@ -60,6 +60,13 @@ loading_animation() {
 
 # Function: Check & Install Ollama with `tinyllama`
 check_or_install_ollama() {
+    # Check if AI model was already selected by parent script
+    if [[ -n "$BUILDLY_AI_MODEL" ]]; then
+        echo -e "${GREEN}Using AI model selected by parent script: $BUILDLY_AI_MODEL${OFF}"
+        tiny_model="$BUILDLY_AI_MODEL"
+        return 0
+    fi
+
     if ! command -v ollama &>/dev/null; then
         echo -e "${YELLOW}Ollama is not installed.${OFF}"
         echo -e "Would you like to install Ollama? (Y/n)"
@@ -110,6 +117,9 @@ check_or_install_ollama() {
             fi
         fi
     fi
+    
+    # Export the selected model for use by child scripts
+    export BUILDLY_AI_MODEL="$tiny_model"
 }
 
 # Function: Set up Django Buildly Module

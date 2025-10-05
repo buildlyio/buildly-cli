@@ -1,8 +1,12 @@
 #!/bin/bash
 
+# FastAPI Module Generator for Buildly
+# This script can reuse AI models selected in parent scripts via BUILDLY_AI_MODEL environment variable
+# Usage: ./fastapi.sh or called from dev.sh/init.sh with pre-selected model
+
 # Ensure the script runs with Bash
 if [ -z "$BASH_VERSION" ]; then
-  echo "This script must be run with Bash. Please use 'bash init.sh' to run this script."
+  echo "This script must be run with Bash. Please use 'bash fastapi.sh' to run this script."
   exit 1
 fi
 
@@ -57,6 +61,19 @@ loading_animation() {
 
 # Function: Check & Install Ollama with model options
 check_or_install_ollama() {
+    # Check if AI model is already set (passed from parent script)
+    if [[ -n "$BUILDLY_AI_MODEL" ]]; then
+        ai_model="$BUILDLY_AI_MODEL"
+        echo -e "${GREEN}Using previously selected AI model: $ai_model${OFF}"
+        
+        # Verify the model is available
+        if ! ollama list | grep -q "$ai_model"; then
+            echo -e "${YELLOW}Previously selected model '$ai_model' not found. Downloading...${OFF}"
+            ollama pull "$ai_model"
+        fi
+        return
+    fi
+
     if ! command -v ollama &>/dev/null; then
         echo -e "${YELLOW}Ollama is not installed.${OFF}"
         echo -e "Would you like to install Ollama and a lightweight code-specific model locally? (Y/n)"
@@ -85,6 +102,8 @@ check_or_install_ollama() {
             if echo "$installed_models" | grep -q "^$selected_model$"; then
                 ai_model="$selected_model"
                 echo -e "${GREEN}Using existing model: $ai_model${OFF}"
+                # Export for other scripts to use
+                export BUILDLY_AI_MODEL="$ai_model"
                 return
             else
                 echo -e "${RED}Model '$selected_model' is not installed.${OFF}"
@@ -107,6 +126,9 @@ check_or_install_ollama() {
         echo -e "${YELLOW}Downloading model '$ai_model'...${OFF}"
         ollama pull "$ai_model"
     fi
+    
+    # Export for other scripts to use
+    export BUILDLY_AI_MODEL="$ai_model"
 }
 
 # Function: Set up FastAPI Module
@@ -212,8 +234,12 @@ add_ai_generated_endpoints() {
     loading_animation "Generating endpoints..." &
     anim_pid=$!
 
+    # Use the selected AI model (either from environment variable or user selection)
+    local selected_model="${BUILDLY_AI_MODEL:-$ai_model}"
+    echo -e "${CYAN}Using AI model: $selected_model${OFF}"
+    
     # Ask AI to generate the code based on existing code in the directory
-    ollama run "$ai_model" "$(cat buildly_ai_prompt.txt) Write Python FastAPI CRUD endpoints for existing SQLAlchemy models in the directory '$service_path'. Ensure code is valid and formatted properly. No explanations, only code." > ai_output.tmp 2>&1 &
+    ollama run "$selected_model" "$(cat buildly_ai_prompt.txt) Write Python FastAPI CRUD endpoints for existing SQLAlchemy models in the directory '$service_path'. Ensure code is valid and formatted properly. No explanations, only code." > ai_output.tmp 2>&1 &
     local ai_pid=$!
 
     wait $ai_pid

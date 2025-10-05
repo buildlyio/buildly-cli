@@ -57,6 +57,24 @@ kubectl scale deployment service-name --replicas=3
 kubectl set image deployment/service-name container=image:tag
 ```
 
+### AI Model Management
+```bash
+# Check available models
+ollama list
+
+# Manually set model for session
+export BUILDLY_AI_MODEL="buildly-tinyllama"
+export BUILDLY_AI_MODEL="buildly-deepseek-coder-v2"
+
+# Start Ollama service
+ollama serve
+
+# Test model interaction
+ollama run buildly-tinyllama "Hello, how can you help with Django development?"
+```
+
+> **💡 Pro Tip:** When you select an AI model in `init.sh`, it automatically persists to `fastapi.sh` and `django.sh` - no need to select again!
+
 ## 🔧 Development Workflow
 
 ### 1. Environment Setup (One-time)

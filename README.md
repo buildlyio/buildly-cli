@@ -181,6 +181,32 @@ The Buildly CLI creates a complete microservices ecosystem:
 - **Frontend** - React templates with API integration
 - **Infrastructure** - Kubernetes/Docker deployment automation
 
+## 🛠️ CLI Tools Overview
+
+The Buildly CLI provides several specialized tools for different development workflows:
+
+| Script | Purpose | AI Integration | Best For |
+|--------|---------|----------------|----------|
+| `init.sh` | 🚀 **Complete Project Setup** | Full AI assistant with model selection | New projects, guided setup |
+| `dev.sh` | 🏗️ **Development Environment** | Infrastructure only | Environment management |
+| `django.sh` | 🐍 **Django Microservices** | AI code generation | Backend APIs, databases |
+| `fastapi.sh` | ⚡ **FastAPI Services** | AI code generation | High-performance APIs |
+
+### 💡 Smart AI Model Management
+
+**Once you select an AI model in any script, it's automatically shared across all tools in your session!**
+
+```bash
+# First time: Select your AI model preference
+./init.sh  # Choose tinyllama (fast) or deepseek-coder-v2 (powerful)
+
+# Subsequent scripts automatically use your selection
+./django.sh     # No model prompt - uses your choice
+./fastapi.sh    # No model prompt - uses your choice
+```
+
+This eliminates repetitive model selection and ensures consistent AI assistance across your entire development workflow.
+
 ## 🌟 Community & Support
 
 Join our vibrant community to get help, share ideas, and collaborate with other developers:

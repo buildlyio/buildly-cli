@@ -217,6 +217,9 @@ if check_or_install_ollama; then
         echo -e "${YELLOW}Using base model: $base_model${OFF}"
         fine_tuned_model="$base_model"
     fi
+    
+    # Export the selected model for use by child scripts
+    export BUILDLY_AI_MODEL="$fine_tuned_model"
 else
     echo -e "${YELLOW}AI features disabled. You can still use the build scripts.${OFF}"
     fine_tuned_model=""

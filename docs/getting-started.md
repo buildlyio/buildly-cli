@@ -158,6 +158,8 @@ cd ~/Projects/buildly-cli
 ./django.sh
 ```
 
+> **💡 AI Model Tip:** The first time you use a script, you'll be prompted to select an AI model (tinyllama for speed or deepseek-coder-v2 for better code quality). Your choice will be automatically shared across all CLI scripts in this session - no need to select again when switching between django.sh and fastapi.sh!
+
 You'll see:
 ```
     /\_/\   
