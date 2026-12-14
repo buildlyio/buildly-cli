@@ -1,0 +1,37 @@
+ai:
+  host: http://localhost:11434
+  model: qwen2.5-coder:7b
+  provider: ollama
+app:
+  framework: python
+  name: buildly-cli
+  port: 8080
+  type: web
+build:
+  command: ''
+  output: dist
+buildly:
+  environment: dev
+  labs_project_id: null
+deploy:
+  default_target: gcp
+  targets:
+    aws:
+      provider: app-runner
+      region: us-west-2
+    digitalocean:
+      provider: app-platform
+      region: sfo3
+    gcp:
+      provider: cloud-run
+      region: us-west1
+    local:
+      provider: docker
+env:
+  required: []
+monitoring:
+  expected_status: 200
+  health_path: /
+run:
+  command: ''
+  dev_command: ''

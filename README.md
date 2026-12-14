@@ -1,333 +1,261 @@
-# Buildly CLI 🚀
+# Buildly CLI
 
-**Build AI-powered microservices in minutes, not months.**
+**Understand, debug, deploy, monitor, and grow apps created with Cursor, Claude Code, Lovable, Bolt, or local development.**
 
-The Buildly CLI is a comprehensive toolkit for creating modern, scalable applications with microservices architecture, AI integration, and cloud-native deployment. Generate complete Django APIs with AI, deploy to Kubernetes, and integrate intelligent features - all from the command line.
+Buildly CLI connects local projects to Claude Code, local Ollama, network Ollama, cloud deployment providers, and Buildly Labs.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![GitHub Stars](https://img.shields.io/github/stars/buildlyio/buildly-cli)](https://github.com/buildlyio/buildly-cli/stargazers)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-7289da)](https://discord.com/channels/908423956908896386/908424004916895804)
 
-![Buildly CLI Demo](images/cli-help.png)
-
-## ✨ Features
-
-- 🤖 **AI-Powered Code Generation** - Describe your app, get production-ready Django APIs
-- ☸️ **Kubernetes Native** - Built-in support for Minikube and cloud deployment
-- 🔧 **Microservices Architecture** - Scalable services with Buildly Core gateway
-- 🧠 **BabbleBeaver AI Framework** - Integrate OpenAI, Gemini, and other LLMs
-- 🛒 **Marketplace Integration** - Pre-built services for common use cases
-- 📱 **Frontend Templates** - React applications with API integration
-- 🐳 **Docker Everything** - Containerized development and deployment
-
-## 🚀 Quick Start
-
-**Create your first AI-powered application in 5 minutes:**
-
-```bash
-# 1. Clone and setup
-git clone https://github.com/buildlyio/buildly-cli.git
-cd buildly-cli
-chmod +x *.sh
-
-# 2. Launch the development environment
-source dev.sh
-# Choose: 1 (Minikube) → 2 (Helm) → 3 (Buildly Core)
-
-# 3. Generate your first microservice  
-./django.sh
-# Describe: "Customer management system with order tracking"
-# Watch AI generate complete Django API with models, views, serializers
-
-# 4. Your API is live at http://localhost:8000/api/docs/
 ```
-
-**That's it!** You now have a complete microservice with:
-- RESTful API endpoints with auto-generated documentation
-- Database integration with PostgreSQL
-- Docker containerization and Kubernetes deployment
-- AI-powered features ready for integration
-
-## 📚 Documentation
-
-| Guide | Description | Time |
-|-------|-------------|------|
-| **[🚀 Getting Started](docs/getting-started.md)** | Complete tutorial from zero to deployed app | 30 min |
-| **[🔧 Quick Reference](docs/quick-reference.md)** | Commands, troubleshooting, and tips | 5 min |
-| **[🏗️ Architecture Guide](docs/readme.md)** | Complete system overview and components | 15 min |
-| **[⚙️ Environment Setup](docs/environment-setup.md)** | Detailed setup instructions | 20 min |
-| **[🤖 AI Integration](docs/ai-integration.md)** | BabbleBeaver AI framework guide | 25 min |
-| **[🚢 Deployment](docs/deployment.md)** | Production deployment to AWS, GCP, Azure | 45 min |
-
-## 🎯 What You Can Build
-
-### 🏢 Enterprise Applications
-- **Customer Management** - CRM with AI insights and automation
-- **Inventory Systems** - Smart stock management with predictive analytics  
-- **HR Platforms** - Employee management with intelligent workflows
-
-### 🛒 E-commerce Platforms
-- **Product Catalogs** - AI-powered search and recommendations
-- **Order Management** - Complete order lifecycle with notifications
-- **Payment Processing** - Secure transactions with fraud detection
-
-### 📊 Data & Analytics
-- **Business Intelligence** - Real-time dashboards with AI insights
-- **Customer Analytics** - Behavior analysis and predictive modeling
-- **Reporting Systems** - Automated report generation and distribution
-
-## 🛠️ Prerequisites
-
-**Required:**
-- macOS or Linux (Windows via WSL2)
-- Bash shell
-- Git 2.17+
-- 8GB+ RAM
-- 10GB+ free disk space
-
-**Auto-installed by CLI:**
-- Docker 19+
-- Kubernetes (Minikube)
-- Helm 3+
-- kubectl
-
-**Optional (for AI features):**
-- OpenAI API key
-- Google Gemini API key
-
-## 📦 Installation
-
-### Standard Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/buildlyio/buildly-cli.git
-cd buildly-cli
-
-# Make scripts executable  
-chmod +x *.sh
-
-# Initialize submodules (if any)
-git submodule update --init --recursive
-
-# Start building!
-source dev.sh
+Local app / GitHub repo
+        ↓
+Buildly CLI
+        ↓
+Claude Code, local Ollama, or network Ollama
+        ↓
+GCP / AWS / DigitalOcean / local Docker
+        ↓
+Buildly Labs API
 ```
-
-### Development Installation
-
-```bash
-# Fork the repository first, then:
-git clone https://github.com/YOUR_USERNAME/buildly-cli.git
-cd buildly-cli
-
-# Set up development environment
-chmod +x *.sh
-source dev.sh
-
-# Pull latest changes (with submodules)
-git pull --recurse-submodules
-```
-
-## 🎮 Usage Examples
-
-### Create a Customer Service
-```bash
-./django.sh
-# Service: customer-service
-# Description: "Customer profiles with contact info and preferences"
-# Result: Complete CRUD API with AI-generated models
-```
-
-### Add AI Capabilities  
-```bash
-source dev.sh
-# Option 8: Set up BabbleBeaver AI Framework
-# Choose OpenAI or Gemini
-# Integration: Smart search, content generation, analytics
-```
-
-### Deploy to Production
-```bash
-# Kubernetes deployment (automated)
-kubectl apply -f customer-service/k8s/
-
-# Or use Helm for complex deployments
-helm install my-app ./helm-chart
-```
-
-## 🏗️ Architecture
-
-The Buildly CLI creates a complete microservices ecosystem:
-
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Frontend      │    │   Buildly Core  │    │  Microservices  │
-│  (React App)    │◄──►│   (Gateway)     │◄──►│   (Django)      │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-         │                       │                       │
-         │                       │                       │
-         ▼                       ▼                       ▼
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│  BabbleBeaver   │    │   Kubernetes    │    │    Database     │
-│  (AI/LLM)       │    │   (Minikube)    │    │   (PostgreSQL)  │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-```
-
-**Core Components:**
-- **Buildly Core** - API gateway, authentication, service discovery
-- **Microservices** - AI-generated Django applications with PostgreSQL
-- **BabbleBeaver** - AI/LLM integration framework  
-- **Frontend** - React templates with API integration
-- **Infrastructure** - Kubernetes/Docker deployment automation
-
-## 🛠️ CLI Tools Overview
-
-The Buildly CLI provides several specialized tools for different development workflows:
-
-| Script | Purpose | AI Integration | Best For |
-|--------|---------|----------------|----------|
-| `init.sh` | 🚀 **Complete Project Setup** | Full AI assistant with model selection | New projects, guided setup |
-| `dev.sh` | 🏗️ **Development Environment** | Infrastructure only | Environment management |
-| `django.sh` | 🐍 **Django Microservices** | AI code generation | Backend APIs, databases |
-| `fastapi.sh` | ⚡ **FastAPI Services** | AI code generation | High-performance APIs |
-
-### 💡 Smart AI Model Management
-
-**Once you select an AI model in any script, it's automatically shared across all tools in your session!**
-
-```bash
-# First time: Select your AI model preference
-./init.sh  # Choose tinyllama (fast) or deepseek-coder-v2 (powerful)
-
-# Subsequent scripts automatically use your selection
-./django.sh     # No model prompt - uses your choice
-./fastapi.sh    # No model prompt - uses your choice
-```
-
-This eliminates repetitive model selection and ensures consistent AI assistance across your entire development workflow.
-
-## 🌟 Community & Support
-
-Join our vibrant community to get help, share ideas, and collaborate with other developers:
-
-### 💬 Get Help & Connect
-- 🎮 **[Discord Server](https://discord.com/channels/908423956908896386/908424004916895804)** - Real-time discussions, support, and community engagement
-- 🤝 **[Buildly Collaboration Platform](https://collab.buildly.io)** - Find technical co-founders, resources, and contribute to open source projects
-- 📖 **[Documentation](docs/)** - Comprehensive guides and tutorials
-- 🐛 **[GitHub Issues](https://github.com/buildlyio/buildly-cli/issues)** - Bug reports and feature requests
-
-### 🚀 What Our Community Offers
-- **Technical Support** - Get help with setup, development, and deployment
-- **Open Source Contributions** - Contribute to Buildly projects and ecosystem
-- **Co-founder Matching** - Connect with potential technical co-founders
-- **Resource Sharing** - Access templates, examples, and best practices
-- **Learning Opportunities** - Workshops, tutorials, and knowledge sharing
-
-Whether you're a beginner looking to learn or an expert wanting to contribute, our community welcomes developers of all skill levels!
-
-## 🤝 Contributing
-
-We love contributions from the community! Here's how you can help make Buildly CLI even better:
-
-### Ways to Contribute
-- 🐛 **Report Bugs** - Found an issue? [Open a bug report](https://github.com/buildlyio/buildly-cli/issues/new)
-- 💡 **Request Features** - Have an idea? [Submit a feature request](https://github.com/buildlyio/buildly-cli/issues/new)
-- 📝 **Improve Documentation** - Help us make our docs clearer and more comprehensive
-- 🔧 **Submit Code** - Fix bugs, add features, or improve performance
-- 🛒 **Share Services** - Contribute to the Buildly Marketplace with reusable services
-- 🤖 **Enhance AI** - Improve BabbleBeaver AI capabilities and integrations
-
-### Development Setup
-```bash
-# Fork and clone your fork
-git clone https://github.com/YOUR_USERNAME/buildly-cli.git
-cd buildly-cli
-
-# Set up development environment
-chmod +x *.sh
-source dev.sh
-
-# Create feature branch
-git checkout -b feature/your-feature-name
-
-# Make your changes and test
-./django.sh  # Test service generation
-source dev.sh  # Test environment setup
-
-# Commit and push
-git commit -am "Add your feature"
-git push origin feature/your-feature-name
-
-# Create Pull Request
-```
-
-### Code of Conduct
-Please read our [Contributing Guidelines](https://github.com/buildlyio/docs/blob/master/CONTRIBUTING.md) for details on our code of conduct and development process.
-
-## 📋 Versioning & Releases
-
-We use [Semantic Versioning](http://semver.org/) for version management:
-
-- **Major** (1.0.0) - Breaking changes
-- **Minor** (1.1.0) - New features, backward compatible
-- **Patch** (1.1.1) - Bug fixes, backward compatible
-
-**Current Version**: See [latest release](https://github.com/buildlyio/buildly-cli/releases/latest)  
-**All Versions**: View [all releases](https://github.com/buildlyio/buildly-cli/releases)
-
-### Release Notes
-Each release includes:
-- ✨ New features and improvements
-- 🐛 Bug fixes and patches  
-- 📖 Documentation updates
-- ⚠️ Breaking changes (if any)
-- 🔄 Migration guides
-
-## 👥 Authors & Contributors
-
-### Core Team
-- **Buildly Team** - *Initial development and architecture*
-- **Community Contributors** - *Features, bug fixes, and improvements*
-
-### Recognition
-Special thanks to all our [contributors](https://github.com/buildlyio/buildly-cli/graphs/contributors) who have helped make Buildly CLI better:
-
-- 🏆 **Top Contributors** - Regular code contributors
-- 📝 **Documentation Heroes** - Documentation improvers  
-- 🐛 **Bug Hunters** - Issue reporters and debuggers
-- 🎨 **UI/UX Enhancers** - Interface and experience improvers
-- 🤖 **AI Pioneers** - BabbleBeaver framework contributors
-
-*Want to see your name here? [Start contributing today!](https://github.com/buildlyio/buildly-cli/issues)*
-
-## ⚖️ License
-
-This project is licensed under the **GPL v3 License** - see the [LICENSE](LICENSE) file for complete details.
-
-### What This Means
-- ✅ **Free to use** - Use Buildly CLI for any purpose
-- ✅ **Modify freely** - Adapt the code to your needs
-- ✅ **Distribute** - Share with others under the same license
-- ✅ **Commercial use** - Use in commercial projects
-- ⚠️ **Copyleft** - Derivative works must use the same GPL v3 license
-- ⚠️ **No warranty** - Provided "as-is" without warranties
-
-### Commercial Support
-Need commercial support, custom development, or enterprise features?  
-Contact us at: **enterprise@buildly.io**
 
 ---
 
-## 🚀 Ready to Build?
+## Quick Start
 
-**[👉 Get Started Now](docs/getting-started.md)** - Create your first AI-powered microservice in 30 minutes!
+```bash
+git clone https://github.com/team/my-app.git
+cd my-app
 
-### Quick Links
-- 📚 [Complete Documentation](docs/)
-- 🎮 [Join Discord Community](https://discord.com/channels/908423956908896386/908424004916895804)
-- 🤝 [Buildly Collaboration Platform](https://collab.buildly.io)
-- 🐛 [Report Issues](https://github.com/buildlyio/buildly-cli/issues)
-- ⭐ [Star on GitHub](https://github.com/buildlyio/buildly-cli)
+pip install -e /path/to/buildly-cli
 
-**Build smarter, not harder.** 🚀
+buildly init
+buildly connect-ai --provider ollama --model qwen2.5-coder:7b
+buildly inspect
+buildly ask "What is this app and how do I run it?"
+buildly check
+buildly deploy --target local
+buildly monitor
+buildly labs sync
+```
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/buildlyio/buildly-cli.git
+cd buildly-cli
+pip install -e .
+```
+
+**Requirements:** Python 3.9+, pip
+
+---
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `buildly init` | Initialize Buildly CLI inside an existing project |
+| `buildly connect-ai` | Configure an AI provider |
+| `buildly inspect` | Detect framework, language, config, and git info |
+| `buildly ask "..."` | Ask the AI a question about your project |
+| `buildly check` | Run deterministic deployment readiness checks |
+| `buildly fix-plan` | Generate a step-by-step fix plan for issues |
+| `buildly deploy --target local` | Deploy locally with Docker |
+| `buildly deploy --target gcp` | Deploy to GCP Cloud Run |
+| `buildly deploy --target aws` | Deploy to AWS App Runner |
+| `buildly deploy --target digitalocean` | Deploy to DigitalOcean App Platform |
+| `buildly monitor` | Check deployed app health |
+| `buildly labs link` | Link project to Buildly Labs |
+| `buildly labs sync` | Push project/deployment intelligence to Buildly Labs |
+| `buildly legacy django` | Run legacy Django microservice generator |
+| `buildly legacy fastapi` | Run legacy FastAPI microservice generator |
+
+---
+
+## AI Provider Examples
+
+### Local Ollama
+
+```bash
+buildly connect-ai --provider ollama --model qwen2.5-coder:7b
+buildly ask "How do I run this locally?"
+buildly ask "What is missing before deploying this?"
+buildly fix-plan
+```
+
+### Network Ollama (GPU server on LAN)
+
+```bash
+buildly connect-ai --provider ollama --host http://192.168.1.50:11434 --model qwen2.5-coder:7b
+buildly ask "Review this project for deployment risks."
+```
+
+### Claude Code
+
+```bash
+buildly connect-ai --provider claude-code
+buildly ask "Create a deployment readiness plan for this app."
+buildly fix-plan
+```
+
+### No AI (deterministic mode)
+
+```bash
+buildly check
+buildly deploy --target local
+```
+
+---
+
+## Cloud Deploy Examples
+
+```bash
+# GCP Cloud Run
+buildly deploy --target gcp
+
+# AWS App Runner
+buildly deploy --target aws
+
+# DigitalOcean App Platform
+buildly deploy --target digitalocean
+
+# Local Docker
+buildly deploy --target local
+```
+
+---
+
+## Project Files
+
+After `buildly init`, the following files are created:
+
+```
+.buildly/
+  config.yaml          — AI provider, Labs link, last deploy
+  context.md           — Project summary for AI consumption
+  deployment-check.md  — Readiness check results
+  debug-report.md      — Debug context for AI
+  labs-sync.md         — Labs sync summary
+
+deploy.yaml            — App config, build commands, deploy targets
+.env.example           — Required environment variables (if missing)
+```
+
+---
+
+## Supported Project Types
+
+- Vite
+- React
+- Next.js
+- Node / Express
+- FastAPI
+- Django
+- Python scripts
+- Static apps
+- Dockerized apps
+- Supabase-based apps
+- Lovable-exported apps
+
+---
+
+## Buildly Labs Sync
+
+```bash
+buildly labs link --project-id PROJECT_ID --api-key BUILDLY_LABS_API_KEY
+buildly labs sync
+```
+
+Syncs: project name, repo, branch, commit, framework, deployment target, health status, missing setup items, AI recommendations, and marketplace fit.
+
+Configure via environment variables (recommended):
+
+```bash
+export BUILDLY_LABS_API_URL=https://labs.buildly.io/api
+export BUILDLY_LABS_API_KEY=your-api-key
+```
+
+---
+
+## Safety
+
+- Never commit API keys — use `.env` or environment variables
+- `.env` is checked at deploy time and flagged if committed to git
+- `buildly fix-plan` is advisory by default — use `--apply` to auto-apply
+- AI-generated changes are shown before being applied
+- Supabase service role key references are flagged as warnings
+
+---
+
+## Legacy App Generation
+
+The original Django and FastAPI microservice generators are preserved:
+
+```bash
+buildly legacy django
+buildly legacy fastapi
+```
+
+Or run the shell scripts directly:
+
+```bash
+bash django.sh
+bash fastapi.sh
+bash dev.sh
+```
+
+See [docs/legacy-app-generation.md](docs/legacy-app-generation.md) for full documentation on building Buildly Core microservices.
+
+---
+
+## Project Structure
+
+```
+buildly-cli/
+  buildly/
+    cli.py              — Click CLI entry point
+    config.py           — Config loading/saving
+    detect.py           — Framework/language/command detection
+    check.py            — Deterministic deployment checks
+    context.py          — .buildly/ context file generation
+    monitor.py          — URL health monitoring
+    ai/
+      base.py           — AIProvider abstract class
+      ollama.py         — Ollama (local + network)
+      claude_code.py    — Claude Code integration
+      noop.py           — No-AI fallback
+    providers/
+      base.py           — DeployProvider abstract class
+      local.py          — Docker local deployment
+      gcp.py            — GCP Cloud Run
+      aws.py            — AWS App Runner
+      digitalocean.py   — DigitalOcean App Platform
+    labs/
+      client.py         — Buildly Labs API client
+      models.py         — Sync payload data models
+    legacy/
+      app_generation.py — Legacy script references
+  templates/
+    Dockerfile.vite
+    Dockerfile.next
+    Dockerfile.fastapi
+    Dockerfile.node
+  tests/
+  docs/
+```
+
+---
+
+## Community & Support
+
+- [Discord](https://discord.com/channels/908423956908896386/908424004916895804)
+- [Buildly Collaboration Platform](https://collab.buildly.io)
+- [GitHub Issues](https://github.com/buildlyio/buildly-cli/issues)
+
+## License
+
+GPL v3 — see [LICENSE](LICENSE)

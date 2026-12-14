@@ -1,0 +1,3 @@
+[console_scripts]
+buildly = buildly.cli:cli
+
